@@ -53,47 +53,47 @@ WHERE a.username = 'jimmy'
 **Account:**
 userID -> userName, password, description (Primary Key)
 
-** FriendsWith:
+**FriendsWith:**
 No FD's (all attr's are part of primary key)
 
-** FriendGroup:
+**FriendGroup:**
 gID -> groupName, groupDesc, creatorUserID, dateCreated (Primary Key)
 
-** WithinGroup:
+**WithinGroup:**
 No FD's (all attr's are part of primary key)
 
-** Player:
+**Player:**
 No FD's (all attr's are part of primary key)
 
-** Developer:
+**Developer:**
 No FD's (all attr's are part of primary key)
 
-** Admin:
+**Admin:**
 No FD's (all attr's are part of primary key)
 
-** Game
+**Game**
 gameID -> gName, gDescription, creatorID, currentPrice (Primary Key)
 
-** Review
+**Review**
 reviewID -> reviewDesc, rating, datePosted, reviewerID, gameReviewedID (Primary key)
 
-** Genre
+**Genre**
 No FD's (all attr's are part of primary key)
 
-** OwnsGame
+**OwnsGame**
 ownerID, gameID -> playHours, priceBoughtAt (Primary Key)
 
-** HasGenre
+**HasGenre**
 No FD's (all attr's are part of primary key)
 
-** Achievement
+**Achievement**
 aID -> aDesc, aName, totalNeeded, gameID (Primary Key)
 
-** HasWorkTowards
+**HasWorkTowards**
 playerID, aID -> progress, isComplete (Primary Key)
 progress, aID -> isComplete (isComplete is a function of progress and totalNeeded which is static for each achievement)
 
-** InAchievement
+**InAchievement**
 No FD's (all attr's are part of primary key)
 
 
