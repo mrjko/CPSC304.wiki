@@ -32,14 +32,9 @@ SELECT COUNT(*) As numplayers
 FROM HasWorkTowards H
 WHERE H.aID=" + aID + " AND H.isComplete=true
 
-SELECT DISTINCT G.gName 
-FROM Game G, Review R, HasGenre H 
-WHERE gName LIKE '%' AND G.gameID = H.gameID AND H.genre='Adventure' AND G.currentPrice >60 AND 
-   (SELECT avg(rating) 
-    FROM Game G2, Review R2 
-    WHERE G2.gameID = R2.gameReviewedID AND G2.gName = G.gName) >=1
-
 * Nested aggregation with group-by
+
+SELECT DISTINCT G.gName FROM Game G, Review R, HasGenre H WHERE gName LIKE '%' AND G.currentPrice >20 AND (SELECT AVG(rating) FROM Game G2, Review R2 WHERE G2.gameID = R2.gameReviewedID AND G2.gName = G.gName) >3 GROUP BY G.gName DESC
 
 * Delete operation
 
@@ -53,4 +48,3 @@ SET a.description = 'random description'
 WHERE a.username = 'jimmy' 
 
 **List all functional dependencies that are applicable to the table (including the ones involving the primary key). For each functional dependency, briefly describe its meaning in English.**
-
