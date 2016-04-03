@@ -48,3 +48,52 @@ SET a.description = 'random description'
 WHERE a.username = 'jimmy' 
 
 **List all functional dependencies that are applicable to the table (including the ones involving the primary key). For each functional dependency, briefly describe its meaning in English.**
+
+
+**Account:
+userID -> userName, password, description (Primary Key)
+
+**FriendsWith:
+No FD's (all attr's are part of primary key)
+
+**FriendGroup:
+gID -> groupName, groupDesc, creatorUserID, dateCreated (Primary Key)
+
+**WithinGroup:
+No FD's (all attr's are part of primary key)
+
+**Player:
+No FD's (all attr's are part of primary key)
+
+**Developer:
+No FD's (all attr's are part of primary key)
+
+**Admin:
+No FD's (all attr's are part of primary key)
+
+**Game
+gameID -> gName, gDescription, creatorID, currentPrice (Primary Key)
+
+**Review
+reviewID -> reviewDesc, rating, datePosted, reviewerID, gameReviewedID (Primary key)
+
+**Genre
+No FD's (all attr's are part of primary key)
+
+**OwnsGame
+ownerID, gameID -> playHours, priceBoughtAt (Primary Key)
+
+**HasGenre
+No FD's (all attr's are part of primary key)
+
+**Achievement
+aID -> aDesc, aName, totalNeeded, gameID (Primary Key)
+
+**HasWorkTowards
+playerID, aID -> progress, isComplete (Primary Key)
+progress, aID -> isComplete (isComplete is a function of progress and totalNeeded which is static for each achievement)
+
+**InAchievement
+No FD's (all attr's are part of primary key)
+
+
