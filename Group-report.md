@@ -50,7 +50,7 @@ WHERE a.username = 'jimmy'
 **List all functional dependencies that are applicable to the table (including the ones involving the primary key). For each functional dependency, briefly describe its meaning in English.**
 
 
-** Account:**
+**Account:**
 userID -> userName, password, description (Primary Key)
 
 ** FriendsWith:
